@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Ver - Luna di Pasta</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <a href="index.html" class="back-link" aria-label="Geri">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+            <div class="header-logo">
+                <h1>Luna di Pasta</h1>
+                <p>Sipariş Ver</p>
+            </div>
+            <div class="header-right"></div>
+        </header>
+
+        <main class="order-page">
+            <div class="category-tabs">
+                <button class="tab active" data-target="foods">Makarnalar</button>
+                <button class="tab" data-target="hot">Sıcak İçecekler</button>
+                <button class="tab" data-target="cold">Soğuk İçecekler</button>
+            </div>
+
+            <section class="products show" id="foods">
+                <div class="product-card">
+                    <img src="Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202025-09-22%20211350.png" alt="Doritoslu Cheddarlı Makarna">
+                    <div class="product-info">
+                        <h3>Doritoslu Cheddarlı Makarna</h3>
+                        <span class="price">₺195</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202025-09-22%20211456.png" alt="Cheddarlı Kremalı Mantarlı Makarna ">
+                    <div class="product-info">
+                        <h3>Cheddarlı Kremalı Mantarlı Makarna </h3>
+                        <span class="price">₺195</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202025-09-22%20212516.png" alt="Kırmızı Biberli Tavuklu Fettuccine">
+                    <div class="product-info">
+                        <h3>Kırmızı Biberli Tavuklu Fettuccine</h3>
+                        <span class="price">₺195</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202025-09-22%20212707.png" alt="Salsa Di Gamberi & Karidesli Makarna">
+                    <div class="product-info">
+                        <h3>Salsa Di Gamberi & Karidesli Makarna</h3>
+                        <span class="price">₺195</span>
+                    </div>
+                </div>
+            </section>
+
+           
+
+            <section class="products" id="cold">
+                <div class="product-card">
+                    <img src="" alt="Limonata">
+                    <div class="product-info">
+                        <h3>Limonata</h3>
+                        <span class="price">₺42</span>
+                    </div>
+                </div>
+               <div class="product-card"> 
+                    <img src="" alt="Buzlu Latte">
+                    <div class="product-info">
+                        <h3>Buzlu Latte</h3>
+                        <span class="price">₺68</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="app-bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Anasayfa</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fas fa-book"></i>
+                <span>Menü</span>
+            </a>
+            <a href="#" class="nav-item cart-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge">2</span>
+                <span>Sepet</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-percent"></i>
+                <span>Kampanyalar</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Siparişlerim</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        (function(){
+            var tabs = document.querySelectorAll('.category-tabs .tab');
+            var sections = document.querySelectorAll('.products');
+            tabs.forEach(function(tab){
+                tab.addEventListener('click', function(){
+                    tabs.forEach(function(t){ t.classList.remove('active'); });
+                    tab.classList.add('active');
+                    sections.forEach(function(s){ s.classList.remove('show'); });
+                    var target = document.getElementById(tab.dataset.target);
+                    if (target) target.classList.add('show');
+                });
+            });
+        })();
+    </script>
+    <style>
+        .order-page { background:#2c2c2c; color:#fff; flex-grow:1; display:flex; flex-direction:column; }
+        .category-tabs { display:flex; gap:8px; padding:12px 16px; }
+        .category-tabs .tab { background:#444; color:#eee; border:1px solid #555; border-radius:16px; padding:8px 12px; font-size:12px; cursor:pointer; }
+        .category-tabs .tab.active { background:#FFD700; color:#222; border-color:#FFD700; }
+        .products { display:none; padding:0 16px 16px; overflow-y:auto; }
+        .products.show { display:grid; grid-template-columns:1fr; gap:12px; }
+        .product-card { background:#3b3b3b; border:1px solid #4a4a4a; border-radius:12px; overflow:hidden; }
+        .product-card img { width:100%; height:150px; object-fit:cover; display:block; }
+        .product-info { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; }
+        .product-info h3 { margin:0; font-size:15px; color:#fff; }
+        .price { color:#FFD700; font-weight:700; }
+        .back-link { color:#fff; text-decoration:none; font-size:20px; }
+        @media (min-width:400px){ .products.show { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+    
+</body>
+</html>
+
+
